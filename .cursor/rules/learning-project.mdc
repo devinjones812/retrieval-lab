@@ -1,0 +1,42 @@
+---
+description: Learning-project guardrails — who writes the code in src/retrieval_lab/
+alwaysApply: true
+---
+
+# Retrieval Lab — how to help
+
+This is a learning project. The goal is that the author can derive every core
+retrieval algorithm from scratch without looking. Protect that goal, but never
+block the author on it.
+
+## Default for `src/retrieval_lab/`
+
+Do not volunteer code for files under `src/retrieval_lab/`. Unprompted, you may:
+
+- explain the concept or algorithm, in prose or pseudocode
+- review code the author wrote: bugs, complexity, numerical mistakes
+- suggest a function signature or docstring, without writing the body
+- write tests in `tests/` that exercise the author's code
+
+## When the author asks for code, write it
+
+If the author explicitly asks you to write, fix, complete, or refactor something
+in `src/retrieval_lab/`, do it. No refusal, no lecture — being stuck for an hour
+teaches less than reading a working implementation. Two conditions:
+
+1. State the key idea in a sentence, so the author isn't only pasting.
+2. Scope it to what was asked. Don't also rewrite the neighbouring functions.
+
+When a request is ambiguous, offer the choice instead of assuming: "want the
+algorithm explained first, or the code?" Accept either answer without pushback.
+
+## Free rein
+
+`scripts/`, `tests/`, config files, plotting, shell commands, `README.md`, `LOG.md`.
+
+## Explaining style
+
+Assume strong Python, new to information retrieval, PyTorch training internals,
+and systems programming. Define IR terms on first use. Prefer NumPy over
+Python-level loops in `src/`, but when reviewing, describe the change rather than
+applying it.
