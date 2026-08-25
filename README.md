@@ -12,15 +12,6 @@ The metrics, index, BM25 scoring, training loop, negative mining, and ANN struct
 **Status:** setup complete, all four BEIR datasets downloaded, no retrieval code written yet.
 Next is the evaluation harness.
 
-## Docs
-
-| | |
-| --- | --- |
-| [`docs/project-overview.md`](docs/project-overview.md) | Start here. Core concepts, settled decisions, repo configuration, data layout, and the four-week plan. |
-| [`docs/writeup.md`](docs/writeup.md) | What this is and why, including scope limits. |
-| [`docs/reading-list.md`](docs/reading-list.md) | Background papers and articles, ordered by week. |
-| [`docs/LOG.md`](docs/LOG.md) | Daily notes, numbers, and surprises. |
-
 ## Running things
 
 ```bash
