@@ -7,9 +7,14 @@ alwaysApply: true
 
 Hand-built information retrieval system over ~238k BEIR documents: inverted
 index and BM25, then a fine-tuned dense retriever, then HNSW and IVF-PQ, then
-incremental index updates. Read `docs/project-overview.md` before substantive
-work — it has the current status, the decisions already settled, how the repo is
-configured, and the week-by-week plan. `docs/writeup.md` has the motivation.
+incremental index updates.
+
+The planning docs live in a separate private repository, checked out at `docs/`
+and deliberately untracked here. If `docs/project-overview.md` is present, read
+it before substantive work — it has the current status, the settled decisions,
+how the repo is configured, and the week-by-week plan; `docs/writeup.md` has the
+motivation. If the folder is absent, this is a clone without it: work from the
+`README.md` and the code, and don't go looking for the files.
 
 This is a learning project. The goal is that the author can derive every core
 retrieval algorithm from scratch without looking. Protect that goal, but never
@@ -38,7 +43,8 @@ algorithm explained first, or the code?" Accept either answer without pushback.
 
 ## Free rein
 
-`scripts/`, `tests/`, config files, plotting, shell commands, `README.md`, `LOG.md`.
+`scripts/`, `tests/`, config files, plotting, shell commands, `README.md`, and
+anything under `docs/`.
 
 ## Explaining style
 
