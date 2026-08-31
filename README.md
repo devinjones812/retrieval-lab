@@ -18,7 +18,6 @@ Next is the evaluation harness.
 uv sync                              # install/refresh the venv
 uv run python scripts/download_data.py
 uv run pytest
-uv run ruff format . && uv run ruff check .
 ```
 
 Results land in `results/` as JSON and `plots/` as PNGs, both committed — the numbers are the
