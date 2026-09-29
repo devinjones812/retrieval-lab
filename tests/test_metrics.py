@@ -83,12 +83,26 @@ def test_rank_documents_sorts_by_score_then_document_id_descending():
     assert rank_documents(scored) == ["highest", "zzz", "aaa"]
 
 
-def test_evaluate_counts_query_missing_from_run_as_zero():
+def test_evaluate_omits_query_missing_from_run():
     qrels = {
         "returned": {"d1": 1},
         "missing": {"d2": 1},
     }
     run = {"returned": [("d1", 1.0)]}
+
+    assert evaluate(run, qrels, ks=(1,)) == {
+        "ndcg@1": 1.0,
+        "recall@1": 1.0,
+        "mrr@1": 1.0,
+    }
+
+
+def test_evaluate_counts_empty_run_entry_as_zero():
+    qrels = {
+        "returned": {"d1": 1},
+        "empty": {"d2": 1},
+    }
+    run = {"returned": [("d1", 1.0)], "empty": []}
 
     assert evaluate(run, qrels, ks=(1,)) == {
         "ndcg@1": 0.5,
@@ -100,6 +114,11 @@ def test_evaluate_counts_query_missing_from_run_as_zero():
 def test_evaluate_rejects_empty_qrels():
     with pytest.raises(ValueError, match="qrels is empty"):
         evaluate({}, {})
+
+
+def test_evaluate_rejects_empty_intersection():
+    with pytest.raises(ValueError, match="no queries in both qrels and run"):
+        evaluate({}, {"q1": {"d1": 1}})
 
 
 def test_metrics_agree_with_pytrec_eval_on_graded_data():

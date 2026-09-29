@@ -1,0 +1,40 @@
+{
+  "config": {
+    "b": 0.75,
+    "k1": 1.2,
+    "ks": [
+      10,
+      100
+    ],
+    "lowercase": true,
+    "remove_stopwords": true,
+    "stem": true
+  },
+  "counts": {
+    "documents": 5183,
+    "postings": 513266,
+    "queries": 300,
+    "terms": 26612
+  },
+  "dataset": "scifact",
+  "git_commit": "67bccdb",
+  "index": {
+    "action": "built",
+    "cache_directory": "data/indexes/scifact/format-1_lowercase-1_stopwords-1_stem-1"
+  },
+  "metrics": {
+    "mrr@10": 0.6519814814814815,
+    "mrr@100": 0.655663192954843,
+    "ndcg@10": 0.6878317047108851,
+    "ndcg@100": 0.7106479241138927,
+    "recall@10": 0.8201666666666667,
+    "recall@100": 0.9208888888888889
+  },
+  "timing": {
+    "index_seconds": 0.9970822500181384,
+    "load_seconds": 0.015736499015474692,
+    "mean_query_ms": 1.682183610003752,
+    "retrieval_seconds": 0.5046550830011256
+  },
+  "working_tree_dirty": true
+}

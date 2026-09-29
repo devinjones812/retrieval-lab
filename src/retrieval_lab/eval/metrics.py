@@ -68,28 +68,28 @@ def evaluate(
     ks: tuple[int, ...] = (10, 100),
     gain: Gain = LINEAR_GAIN,
 ) -> dict[str, float]:
-    """Mean of each metric over the queries in `qrels`, keyed `"<metric>@<k>"`.
+    """Mean ``ndcg`` / ``recall`` / ``mrr`` at each ``k``, keyed ``"<metric>@<k>"``.
 
-    Averages over `qrels` keys, not `run` keys: a query with no run entry scores 0.0 on every
-    metric and is still counted. That is the honest choice -- a retriever returning nothing for a
-    hard query should be punished, not excused -- and it will happen from Day 2, when a query whose
-    every term is a stopword yields no postings at all. Note that pytrec_eval instead omits such
-    queries entirely, so comparisons must average over the same query set.
-
-    Callers writing results JSON should record `len(qrels)` alongside these numbers; evaluating the
-    wrong query set is a silent error that the metrics themselves cannot reveal.
+    Averages over `qrels ∩ run` (pytrec_eval default). Missing run keys are skipped;
+    empty hit lists still score 0.0.
     """
     if not qrels:
         raise ValueError("qrels is empty; nothing to evaluate")
 
     totals = {f"{name}@{k}": 0.0 for k in ks for name in ("ndcg", "recall", "mrr")}
+    n_queries = 0
 
     for query_id, relevant in qrels.items():
-        ranked = rank_documents(run.get(query_id, []))
+        if query_id not in run:
+            continue
+        n_queries += 1
+        ranked = rank_documents(run[query_id])
         for k in ks:
             totals[f"ndcg@{k}"] += ndcg_at_k(ranked, relevant, k, gain)
             totals[f"recall@{k}"] += recall_at_k(ranked, relevant, k)
             totals[f"mrr@{k}"] += mrr_at_k(ranked, relevant, k)
 
-    n_queries = len(qrels)
+    if n_queries == 0:
+        raise ValueError("no queries in both qrels and run; nothing to evaluate")
+
     return {name: total / n_queries for name, total in totals.items()}

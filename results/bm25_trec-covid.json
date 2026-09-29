@@ -1,0 +1,51 @@
+{
+  "config": {
+    "b": 0.75,
+    "k1": 1.2,
+    "ks": [
+      10,
+      100
+    ],
+    "lowercase": true,
+    "remove_stopwords": true,
+    "stem": true
+  },
+  "counts": {
+    "documents": 171332,
+    "postings": 13302096,
+    "queries": 50,
+    "terms": 175082
+  },
+  "dataset": "trec-covid",
+  "git": {
+    "commit": "67bccdb",
+    "dirty": true
+  },
+  "memory": {
+    "peak_rss_bytes": 1496465408
+  },
+  "quality": {
+    "mrr@10": 0.88,
+    "mrr@100": 0.88,
+    "ndcg@10": 0.6032666882683801,
+    "ndcg@100": 0.4422520517835068,
+    "recall@10": 0.016118642437162576,
+    "recall@100": 0.11163058825788998
+  },
+  "storage": {
+    "bytes_per_document": 211.392933018934,
+    "bytes_per_posting": 2.7227569249237114,
+    "cache_directory": "data/indexes/trec-covid/format-1_lowercase-1_stopwords-1_stem-1",
+    "index_bytes": 36218374
+  },
+  "timing": {
+    "index_action": "built",
+    "index_seconds": 18.226403125000616,
+    "load_seconds": 0.524242540999694,
+    "queries_per_second": 9.513379981781338,
+    "query_mean_ms": 105.1151117599693,
+    "query_p50_ms": 103.30987499946787,
+    "query_p95_ms": 150.32587499990768,
+    "retrieval_seconds": 5.255755587998465
+  }
+}

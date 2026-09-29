@@ -1,0 +1,51 @@
+{
+  "config": {
+    "b": 0.75,
+    "k1": 1.2,
+    "ks": [
+      10,
+      100
+    ],
+    "lowercase": true,
+    "remove_stopwords": true,
+    "stem": true
+  },
+  "counts": {
+    "documents": 3633,
+    "postings": 393531,
+    "queries": 323,
+    "terms": 19173
+  },
+  "dataset": "nfcorpus",
+  "git": {
+    "commit": "67bccdb",
+    "dirty": true
+  },
+  "memory": {
+    "peak_rss_bytes": 74448896
+  },
+  "quality": {
+    "mrr@10": 0.5264988451520958,
+    "mrr@100": 0.5302282591007309,
+    "ndcg@10": 0.3223445211772858,
+    "ndcg@100": 0.2743713994691255,
+    "recall@10": 0.15295113153872097,
+    "recall@100": 0.24817997460349814
+  },
+  "storage": {
+    "bytes_per_document": 367.68841178089735,
+    "bytes_per_posting": 3.3944263603121483,
+    "cache_directory": "data/indexes/nfcorpus/format-1_lowercase-1_stopwords-1_stem-1",
+    "index_bytes": 1335812
+  },
+  "timing": {
+    "index_action": "built",
+    "index_seconds": 0.7797068330000911,
+    "load_seconds": 0.01679341699946235,
+    "queries_per_second": 3264.5088947872887,
+    "query_mean_ms": 0.30632478949491687,
+    "query_p50_ms": 0.11512499986565672,
+    "query_p95_ms": 1.269999999749416,
+    "retrieval_seconds": 0.09894290700685815
+  }
+}

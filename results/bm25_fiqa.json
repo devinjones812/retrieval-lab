@@ -1,0 +1,51 @@
+{
+  "config": {
+    "b": 0.75,
+    "k1": 1.2,
+    "ks": [
+      10,
+      100
+    ],
+    "lowercase": true,
+    "remove_stopwords": true,
+    "stem": true
+  },
+  "counts": {
+    "documents": 57638,
+    "postings": 3773298,
+    "queries": 648,
+    "terms": 59966
+  },
+  "dataset": "fiqa",
+  "git": {
+    "commit": "67bccdb",
+    "dirty": true
+  },
+  "memory": {
+    "peak_rss_bytes": 417923072
+  },
+  "quality": {
+    "mrr@10": 0.3098349010386046,
+    "mrr@100": 0.3201875569123559,
+    "ndcg@10": 0.2496908517771078,
+    "ndcg@100": 0.3128239289207575,
+    "recall@10": 0.3140357456329679,
+    "recall@100": 0.5520576988169578
+  },
+  "storage": {
+    "bytes_per_document": 180.4602172178077,
+    "bytes_per_posting": 2.7565715721366297,
+    "cache_directory": "data/indexes/fiqa/format-1_lowercase-1_stopwords-1_stem-1",
+    "index_bytes": 10401366
+  },
+  "timing": {
+    "index_action": "built",
+    "index_seconds": 5.125396833000195,
+    "load_seconds": 0.1302537499996106,
+    "queries_per_second": 39.57468383731605,
+    "query_mean_ms": 25.268679444434945,
+    "query_p50_ms": 23.50004199979594,
+    "query_p95_ms": 48.696583000491955,
+    "retrieval_seconds": 16.374104279993844
+  }
+}

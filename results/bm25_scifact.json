@@ -1,0 +1,51 @@
+{
+  "config": {
+    "b": 0.75,
+    "k1": 1.2,
+    "ks": [
+      10,
+      100
+    ],
+    "lowercase": true,
+    "remove_stopwords": true,
+    "stem": true
+  },
+  "counts": {
+    "documents": 5183,
+    "postings": 513266,
+    "queries": 300,
+    "terms": 26612
+  },
+  "dataset": "scifact",
+  "git": {
+    "commit": "67bccdb",
+    "dirty": true
+  },
+  "memory": {
+    "peak_rss_bytes": 91996160
+  },
+  "quality": {
+    "mrr@10": 0.6519814814814815,
+    "mrr@100": 0.655663192954843,
+    "ndcg@10": 0.6878317047108851,
+    "ndcg@100": 0.7106479241138927,
+    "recall@10": 0.8201666666666667,
+    "recall@100": 0.9208888888888889
+  },
+  "storage": {
+    "bytes_per_document": 346.84198340729307,
+    "bytes_per_posting": 3.502437332689093,
+    "cache_directory": "data/indexes/scifact/format-1_lowercase-1_stopwords-1_stem-1",
+    "index_bytes": 1797682
+  },
+  "timing": {
+    "index_action": "loaded",
+    "index_seconds": 0.11265545900005236,
+    "load_seconds": 0.0015817920002518804,
+    "queries_per_second": 675.5535191796062,
+    "query_mean_ms": 1.4802676199724374,
+    "query_p50_ms": 1.4515419998133439,
+    "query_p95_ms": 2.635957999700622,
+    "retrieval_seconds": 0.4440802859917312
+  }
+}
