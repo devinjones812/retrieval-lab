@@ -7,3 +7,4 @@ models/
 docs/
 *.egg-info/
 .pytest_cache/
+.env
