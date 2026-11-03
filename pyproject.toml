@@ -32,3 +32,4 @@ dev = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = ["slow: loads a model; skip with -m 'not slow'"]

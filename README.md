@@ -6,17 +6,17 @@ datasets (~238k documents).
 The four datasets — SciFact, NFCorpus, FiQA, and TREC-COVID — were chosen to span corpus scale
 (3.6k–171k documents), domain, query style, and qrels depth under single-machine constraints.
 Results are reported per dataset against published per-dataset baselines, not as a BEIR suite
-average. MS MARCO provides the large-scale regime in later phases.
+average.
 
-Planned layers:
+Pipeline:
 
 1. Evaluation, inverted index, and BM25
-2. Dense retrieval, contrastive training, hard-negative mining, and hybrid search
-3. HNSW and IVF-PQ approximate nearest neighbor indexes
-4. Incremental updates with segments, tombstones, and merges
+2. Dense retrieval with a pretrained encoder and exact vector search
+3. Hybrid search with reciprocal rank fusion
+4. Cross-encoder reranking
 
-Core algorithms are hand-written and checked against reference libraries including
-`pytrec_eval`, `faiss`, and `hnswlib`.
+Metrics, the inverted index, BM25, exact search, and fusion are hand-written. Metrics are checked
+against `pytrec_eval`, and the encoder wrapper against `sentence-transformers`.
 
 ## Status
 
