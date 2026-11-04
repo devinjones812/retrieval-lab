@@ -53,14 +53,20 @@ def main() -> None:
         doc_ids = list(corpus)
         texts = list(corpus.values())
 
+        # Longest first, so similar lengths share a batch and padding shrinks (FiQA: 256 -> 142
+        # tokens per batch, ~1.6x faster). Longest first also hits any out-of-memory error early.
+        order = np.argsort([-len(text) for text in texts])
+        sorted_texts = [texts[i] for i in order]
+
         started = perf_counter()
         parts = []
         with tqdm(total=len(texts), desc=dataset, unit="doc", position=1, leave=False) as docs_bar:
             for start in range(0, len(texts), PROGRESS_STEP):
-                part = texts[start : start + PROGRESS_STEP]
+                part = sorted_texts[start : start + PROGRESS_STEP]
                 parts.append(encoder.encode(part, batch_size=args.batch_size))
                 docs_bar.update(len(part))
-        vectors = np.concatenate(parts)
+        vectors = np.empty((len(texts), encoder.dimension), dtype=np.float32)
+        vectors[order] = np.concatenate(parts)
         seconds = perf_counter() - started
 
         save_embeddings(

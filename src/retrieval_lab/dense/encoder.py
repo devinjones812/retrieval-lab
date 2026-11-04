@@ -41,6 +41,9 @@ class Encoder:
         self.device = device
         self._tokenizer = AutoTokenizer.from_pretrained(model_name)
         self._model = AutoModel.from_pretrained(model_name).to(device).eval()
+        if device == "mps":
+            # fp16 on the GPU: ~1.2x faster, cosine >= 0.9995 vs fp32 (encode() pools in fp32).
+            self._model.half()
         self.dimension = self._model.config.hidden_size
 
     @torch.inference_mode()
@@ -57,7 +60,7 @@ class Encoder:
                 return_tensors="pt",
             ).to(self.device)
             output = self._model(**batch)
-            pooled = mean_pool(output.last_hidden_state, batch["attention_mask"])
+            pooled = mean_pool(output.last_hidden_state.float(), batch["attention_mask"])
             batches.append(l2_normalize(pooled).cpu().numpy())
 
         if not batches:

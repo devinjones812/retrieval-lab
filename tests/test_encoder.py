@@ -76,3 +76,16 @@ def test_encode_matches_sentence_transformers(encoder: Encoder):
 
     cosine = (ours * theirs).sum(axis=1)
     assert np.all(cosine > 0.999)
+
+
+@pytest.mark.slow
+@pytest.mark.skipif(not torch.backends.mps.is_available(), reason="needs Apple GPU")
+def test_fp16_on_mps_matches_fp32_on_cpu(encoder: Encoder):
+    texts = [
+        "Statins reduce stroke risk in older adults.",
+        "Vitamin D supplementation lowers fracture risk.",
+    ]
+    gpu = Encoder(device="mps")
+
+    cosine = (gpu.encode(texts) * encoder.encode(texts)).sum(axis=1)
+    assert np.all(cosine > 0.999)
