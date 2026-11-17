@@ -39,7 +39,7 @@ class Encoder:
         self.model_name = model_name
         self.max_length = max_length
         self.device = device
-        self._tokenizer = AutoTokenizer.from_pretrained(model_name)
+        self.tokenizer = AutoTokenizer.from_pretrained(model_name)
         self._model = AutoModel.from_pretrained(model_name).to(device).eval()
         if device == "mps":
             # fp16 on the GPU: ~1.2x faster, cosine >= 0.9995 vs fp32 (encode() pools in fp32).
@@ -52,7 +52,7 @@ class Encoder:
         """Return a ``(len(texts), dimension)`` float32 array of unit vectors."""
         batches = []
         for start in range(0, len(texts), batch_size):
-            batch = self._tokenizer(
+            batch = self.tokenizer(
                 texts[start : start + batch_size],
                 padding=True,
                 truncation=True,

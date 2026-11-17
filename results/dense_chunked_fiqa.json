@@ -1,0 +1,55 @@
+{
+  "config": {
+    "chunk": true,
+    "device": "mps",
+    "embeddings": "data/embeddings/fiqa/all-MiniLM-L6-v2_maxlen-256_chunked",
+    "ks": [
+      10,
+      100
+    ],
+    "max_length": 256,
+    "model": "sentence-transformers/all-MiniLM-L6-v2"
+  },
+  "counts": {
+    "dimension": 384,
+    "documents": 57638,
+    "queries": 648,
+    "short_runs": 0,
+    "vectors": 74304
+  },
+  "dataset": "fiqa",
+  "git": {
+    "commit": "1269059",
+    "dirty": true
+  },
+  "memory": {
+    "peak_rss_bytes": 776830976,
+    "vectors_bytes": 114130944
+  },
+  "quality": {
+    "mrr@10": 0.44674027532823823,
+    "mrr@100": 0.45574135784248954,
+    "ndcg@10": 0.37307109611965195,
+    "ndcg@100": 0.44257480379715564,
+    "recall@10": 0.4478531242420132,
+    "recall@100": 0.7095720466090838
+  },
+  "timing": {
+    "encode": {
+      "mean_ms": 4.877067856324612,
+      "p50_ms": 4.459917021449655,
+      "p95_ms": 6.491458043456078
+    },
+    "load_seconds": 0.019944416999351233,
+    "search": {
+      "mean_ms": 2.3912844729766447,
+      "p50_ms": 2.277208026498556,
+      "p95_ms": 2.5855840067379177
+    },
+    "total": {
+      "mean_ms": 7.268352329301257,
+      "p50_ms": 6.746541999746114,
+      "p95_ms": 8.925292000640184
+    }
+  }
+}

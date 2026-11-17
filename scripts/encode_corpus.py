@@ -7,6 +7,7 @@ from time import perf_counter
 import numpy as np
 from tqdm import tqdm
 
+from retrieval_lab.dense.chunking import chunk_text
 from retrieval_lab.dense.encoder import DEFAULT_MODEL, Encoder
 from retrieval_lab.dense.storage import METADATA_FILE, save_embeddings
 from retrieval_lab.eval.data import load_corpus
@@ -23,6 +24,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--batch-size", type=int, default=64)
     parser.add_argument("--cache-root", type=Path, default=Path("data/embeddings"))
     parser.add_argument("--rebuild", action="store_true")
+    parser.add_argument("--chunk", action="store_true", help="one vector per overlapping chunk")
     args = parser.parse_args()
     unknown = set(args.datasets) - set(DATASETS)
     if unknown:
@@ -31,9 +33,12 @@ def parse_args() -> argparse.Namespace:
     return args
 
 
-def cache_directory(root: Path, dataset: str, model_name: str, max_length: int) -> Path:
+def cache_directory(
+    root: Path, dataset: str, model_name: str, max_length: int, chunk: bool = False
+) -> Path:
     model_key = model_name.split("/")[-1]
-    return root / dataset / f"{model_key}_maxlen-{max_length}"
+    suffix = "_chunked" if chunk else ""
+    return root / dataset / f"{model_key}_maxlen-{max_length}{suffix}"
 
 
 def main() -> None:
@@ -44,14 +49,28 @@ def main() -> None:
     datasets_bar = tqdm(args.datasets, desc="datasets", unit="dataset", position=0)
     for dataset in datasets_bar:
         datasets_bar.set_postfix_str(dataset)
-        directory = cache_directory(args.cache_root, dataset, args.model, args.max_length)
+        directory = cache_directory(
+            args.cache_root, dataset, args.model, args.max_length, args.chunk
+        )
         if (directory / METADATA_FILE).is_file() and not args.rebuild:
             tqdm.write(f"{dataset}: cached at {directory}, skipping")
             continue
 
         corpus = load_corpus(Path("data/beir") / dataset / "corpus.jsonl")
-        doc_ids = list(corpus)
-        texts = list(corpus.values())
+        if args.chunk:
+            # Each chunk row carries its parent's id, so search() returns document ids directly.
+            pairs = [
+                (doc_id, chunk)
+                for doc_id, text in tqdm(
+                    corpus.items(), desc=f"{dataset} chunking", unit="doc", position=1, leave=False
+                )
+                for chunk in chunk_text(text, encoder.tokenizer)
+            ]
+            doc_ids = [doc_id for doc_id, _ in pairs]
+            texts = [chunk for _, chunk in pairs]
+        else:
+            doc_ids = list(corpus)
+            texts = list(corpus.values())
 
         # Longest first, so similar lengths share a batch and padding shrinks (FiQA: 256 -> 142
         # tokens per batch, ~1.6x faster). Longest first also hits any out-of-memory error early.
@@ -73,8 +92,8 @@ def main() -> None:
             directory, doc_ids, vectors, model_name=args.model, max_length=args.max_length
         )
         tqdm.write(
-            f"{dataset}: {len(doc_ids):,} docs in {seconds:.1f}s "
-            f"({len(doc_ids) / seconds:,.0f} docs/s), {vectors.nbytes / 2**20:.1f} MiB -> {directory}"
+            f"{dataset}: {len(set(doc_ids)):,} docs, {len(texts):,} texts in {seconds:.1f}s "
+            f"({len(texts) / seconds:,.0f} texts/s), {vectors.nbytes / 2**20:.1f} MiB -> {directory}"
         )
 
 

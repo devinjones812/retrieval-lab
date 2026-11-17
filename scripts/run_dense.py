@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 from time import perf_counter
 
+from retrieval_lab.dense.chunking import max_per_document
 from retrieval_lab.dense.encoder import DEFAULT_MODEL, Encoder
 from retrieval_lab.dense.index import search
 from retrieval_lab.dense.storage import load_embeddings
@@ -16,6 +17,8 @@ from retrieval_lab.eval.data import load_qrels, load_queries
 from retrieval_lab.eval.metrics import evaluate
 
 DATASETS = ("scifact", "nfcorpus", "fiqa", "trec-covid")
+# Several top chunks can share a document, so search deeper than k to keep k distinct documents.
+CHUNK_DEPTH = 1000
 
 
 def parse_args() -> argparse.Namespace:
@@ -25,6 +28,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--max-length", type=int, default=256)
     parser.add_argument("--device", help="default: mps (fp16) if available, else cpu (fp32)")
     parser.add_argument("--ks", type=int, nargs="+", default=[10, 100])
+    parser.add_argument("--chunk", action="store_true", help="score documents by their best chunk")
     parser.add_argument("--embeddings", type=Path, help="default: the encode_corpus.py cache")
     parser.add_argument("--output", type=Path)
     return parser.parse_args()
@@ -69,8 +73,9 @@ def main() -> None:
     qrels = load_qrels(dataset_path / "qrels" / "test.tsv")
 
     model_key = args.model.split("/")[-1]
+    suffix = "_chunked" if args.chunk else ""
     embeddings_dir = args.embeddings or (
-        Path("data/embeddings") / args.dataset / f"{model_key}_maxlen-{args.max_length}"
+        Path("data/embeddings") / args.dataset / f"{model_key}_maxlen-{args.max_length}{suffix}"
     )
     load_started = perf_counter()
     doc_ids, doc_vectors, metadata = load_embeddings(embeddings_dir)
@@ -89,7 +94,11 @@ def main() -> None:
         started = perf_counter()
         query_vector = encoder.encode([queries[query_id]])[0]
         encoded = perf_counter()
-        run[query_id] = search(query_vector, doc_vectors, doc_ids, k=max(ks))
+        if args.chunk:
+            hits = search(query_vector, doc_vectors, doc_ids, k=CHUNK_DEPTH)
+            run[query_id] = max_per_document(hits, k=max(ks))
+        else:
+            run[query_id] = search(query_vector, doc_vectors, doc_ids, k=max(ks))
         searched = perf_counter()
         encode_ms.append((encoded - started) * 1000)
         search_ms.append((searched - encoded) * 1000)
@@ -103,12 +112,15 @@ def main() -> None:
             "model": args.model,
             "max_length": args.max_length,
             "device": encoder.device,
+            "chunk": args.chunk,
             "embeddings": str(embeddings_dir),
             "ks": ks,
         },
         "counts": {
-            "documents": len(doc_ids),
+            "documents": len(set(doc_ids)),
+            "vectors": len(doc_ids),
             "queries": len(qrels),
+            "short_runs": sum(len(hits) < max(ks) for hits in run.values()),
             "dimension": doc_vectors.shape[1],
         },
         "quality": metrics,
@@ -124,7 +136,8 @@ def main() -> None:
         },
     }
 
-    output = args.output or Path("results") / f"dense_{args.dataset}.json"
+    name = "dense_chunked" if args.chunk else "dense"
+    output = args.output or Path("results") / f"{name}_{args.dataset}.json"
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
