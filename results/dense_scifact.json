@@ -1,0 +1,52 @@
+{
+  "config": {
+    "device": "mps",
+    "embeddings": "data/embeddings/scifact/all-MiniLM-L6-v2_maxlen-256",
+    "ks": [
+      10,
+      100
+    ],
+    "max_length": 256,
+    "model": "sentence-transformers/all-MiniLM-L6-v2"
+  },
+  "counts": {
+    "dimension": 384,
+    "documents": 5183,
+    "queries": 300
+  },
+  "dataset": "scifact",
+  "git": {
+    "commit": "a2ef847",
+    "dirty": true
+  },
+  "memory": {
+    "peak_rss_bytes": 685277184,
+    "vectors_bytes": 7961088
+  },
+  "quality": {
+    "mrr@10": 0.6047248677248677,
+    "mrr@100": 0.610967256948925,
+    "ndcg@10": 0.6450816521455768,
+    "ndcg@100": 0.6766441839605568,
+    "recall@10": 0.7833333333333333,
+    "recall@100": 0.925
+  },
+  "timing": {
+    "encode": {
+      "mean_ms": 9.159506668026248,
+      "p50_ms": 3.6636670120060444,
+      "p95_ms": 12.18662498285994
+    },
+    "load_seconds": 0.0022985829855315387,
+    "search": {
+      "mean_ms": 0.3756559859418,
+      "p50_ms": 0.1468330156058073,
+      "p95_ms": 0.20141602726653218
+    },
+    "total": {
+      "mean_ms": 9.53516265396805,
+      "p50_ms": 3.804542007856071,
+      "p95_ms": 12.811332999262959
+    }
+  }
+}

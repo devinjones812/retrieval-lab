@@ -1,0 +1,52 @@
+{
+  "config": {
+    "device": "mps",
+    "embeddings": "data/embeddings/nfcorpus/all-MiniLM-L6-v2_maxlen-256",
+    "ks": [
+      10,
+      100
+    ],
+    "max_length": 256,
+    "model": "sentence-transformers/all-MiniLM-L6-v2"
+  },
+  "counts": {
+    "dimension": 384,
+    "documents": 3633,
+    "queries": 323
+  },
+  "dataset": "nfcorpus",
+  "git": {
+    "commit": "a2ef847",
+    "dirty": true
+  },
+  "memory": {
+    "peak_rss_bytes": 639385600,
+    "vectors_bytes": 5580288
+  },
+  "quality": {
+    "mrr@10": 0.5024939800481597,
+    "mrr@100": 0.5080602474503122,
+    "ndcg@10": 0.31527366656369293,
+    "ndcg@100": 0.2938706962168038,
+    "recall@10": 0.15498797328057862,
+    "recall@100": 0.3115099240116932
+  },
+  "timing": {
+    "encode": {
+      "mean_ms": 7.282188836191046,
+      "p50_ms": 3.2852080184966326,
+      "p95_ms": 8.573334023822099
+    },
+    "load_seconds": 0.0017682919860817492,
+    "search": {
+      "mean_ms": 0.3231565778694424,
+      "p50_ms": 0.10316702537238598,
+      "p95_ms": 0.14354096492752433
+    },
+    "total": {
+      "mean_ms": 7.605345414060488,
+      "p50_ms": 3.393041028175503,
+      "p95_ms": 10.0538749829866
+    }
+  }
+}

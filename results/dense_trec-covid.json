@@ -1,0 +1,52 @@
+{
+  "config": {
+    "device": "mps",
+    "embeddings": "data/embeddings/trec-covid/all-MiniLM-L6-v2_maxlen-256",
+    "ks": [
+      10,
+      100
+    ],
+    "max_length": 256,
+    "model": "sentence-transformers/all-MiniLM-L6-v2"
+  },
+  "counts": {
+    "dimension": 384,
+    "documents": 171332,
+    "queries": 50
+  },
+  "dataset": "trec-covid",
+  "git": {
+    "commit": "a2ef847",
+    "dirty": true
+  },
+  "memory": {
+    "peak_rss_bytes": 903725056,
+    "vectors_bytes": 263165952
+  },
+  "quality": {
+    "mrr@10": 0.7243809523809525,
+    "mrr@100": 0.7274991373360937,
+    "ndcg@10": 0.47355030569064893,
+    "ndcg@100": 0.35140226403656366,
+    "recall@10": 0.01291451007354692,
+    "recall@100": 0.08544407050953896
+  },
+  "timing": {
+    "encode": {
+      "mean_ms": 8.908112458884716,
+      "p50_ms": 5.559291981626302,
+      "p95_ms": 12.695290963165462
+    },
+    "load_seconds": 0.0451016669976525,
+    "search": {
+      "mean_ms": 3.9935008611064404,
+      "p50_ms": 3.8008749834261835,
+      "p95_ms": 4.287416988518089
+    },
+    "total": {
+      "mean_ms": 12.901613319991156,
+      "p50_ms": 9.549292037263513,
+      "p95_ms": 16.913332976400852
+    }
+  }
+}
