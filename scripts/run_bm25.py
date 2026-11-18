@@ -2,28 +2,22 @@
 
 import argparse
 import json
-import math
-import resource
-import subprocess
-import sys
 from pathlib import Path
 from time import perf_counter
 
 from retrieval_lab.eval.data import load_corpus, load_qrels, load_queries
 from retrieval_lab.eval.metrics import evaluate
+from retrieval_lab.eval.report import DATASETS, git_revision, peak_rss_bytes, percentile
 from retrieval_lab.lexical.bm25 import BM25
 from retrieval_lab.lexical.index import InvertedIndex
 from retrieval_lab.lexical.storage import (
-    FORMAT_VERSION,
     METADATA_FILE,
     POSTINGS_FILE,
+    index_directory,
     load_index,
     save_index,
 )
 from retrieval_lab.lexical.tokenizer import Tokenizer
-
-
-DATASETS = ("scifact", "nfcorpus", "fiqa", "trec-covid")
 
 
 def parse_args() -> argparse.Namespace:
@@ -39,33 +33,6 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--index-cache-root", type=Path, default=Path("data/indexes"))
     parser.add_argument("--rebuild-index", action="store_true")
     return parser.parse_args()
-
-
-def percentile(sorted_values: list[float], fraction: float) -> float:
-    """Return the smallest sample at or above the given fraction of the distribution."""
-    position = math.ceil(fraction * len(sorted_values)) - 1
-    return sorted_values[max(0, position)]
-
-
-def peak_rss_bytes() -> int:
-    """Return the process's peak resident set size in bytes."""
-    max_rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
-    # macOS reports ru_maxrss in bytes; Linux reports kibibytes.
-    return max_rss if sys.platform == "darwin" else max_rss * 1024
-
-
-def git_revision() -> tuple[str, bool]:
-    commit = subprocess.check_output(
-        ["git", "rev-parse", "--short", "HEAD"],
-        text=True,
-    ).strip()
-    dirty = bool(
-        subprocess.check_output(
-            ["git", "status", "--porcelain"],
-            text=True,
-        ).strip()
-    )
-    return commit, dirty
 
 
 def main() -> None:
@@ -86,13 +53,7 @@ def main() -> None:
         remove_stopwords=not args.keep_stopwords,
         stem=not args.no_stemming,
     )
-    cache_name = (
-        f"format-{FORMAT_VERSION}_"
-        f"lowercase-{int(tokenizer.lowercase)}_"
-        f"stopwords-{int(tokenizer.remove_stopwords)}_"
-        f"stem-{int(tokenizer.stem)}"
-    )
-    cache_directory = args.index_cache_root / args.dataset / cache_name
+    cache_directory = index_directory(args.index_cache_root, args.dataset, tokenizer)
     cache_exists = (
         (cache_directory / METADATA_FILE).is_file()
         and (cache_directory / POSTINGS_FILE).is_file()

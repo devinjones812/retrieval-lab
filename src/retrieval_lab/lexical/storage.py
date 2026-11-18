@@ -12,6 +12,16 @@ METADATA_FILE = "metadata.json"
 POSTINGS_FILE = "postings.bin"
 
 
+def index_directory(root: Path, dataset: str, tokenizer: Tokenizer) -> Path:
+    """Return the cache directory for one dataset and tokenizer configuration."""
+    return root / dataset / (
+        f"format-{FORMAT_VERSION}_"
+        f"lowercase-{int(tokenizer.lowercase)}_"
+        f"stopwords-{int(tokenizer.remove_stopwords)}_"
+        f"stem-{int(tokenizer.stem)}"
+    )
+
+
 def _encode_varint(value: int) -> bytes:
     """Encode a non-negative integer with unsigned variable-byte encoding."""
     if value < 0:

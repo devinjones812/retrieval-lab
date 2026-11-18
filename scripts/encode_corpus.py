@@ -9,10 +9,10 @@ from tqdm import tqdm
 
 from retrieval_lab.dense.chunking import chunk_text
 from retrieval_lab.dense.encoder import DEFAULT_MODEL, Encoder
-from retrieval_lab.dense.storage import METADATA_FILE, save_embeddings
+from retrieval_lab.dense.storage import METADATA_FILE, embeddings_directory, save_embeddings
 from retrieval_lab.eval.data import load_corpus
+from retrieval_lab.eval.report import DATASETS
 
-DATASETS = ("scifact", "nfcorpus", "fiqa", "trec-covid")
 PROGRESS_STEP = 1024
 
 
@@ -33,14 +33,6 @@ def parse_args() -> argparse.Namespace:
     return args
 
 
-def cache_directory(
-    root: Path, dataset: str, model_name: str, max_length: int, chunk: bool = False
-) -> Path:
-    model_key = model_name.split("/")[-1]
-    suffix = "_chunked" if chunk else ""
-    return root / dataset / f"{model_key}_maxlen-{max_length}{suffix}"
-
-
 def main() -> None:
     args = parse_args()
     encoder = Encoder(args.model, max_length=args.max_length)
@@ -49,7 +41,7 @@ def main() -> None:
     datasets_bar = tqdm(args.datasets, desc="datasets", unit="dataset", position=0)
     for dataset in datasets_bar:
         datasets_bar.set_postfix_str(dataset)
-        directory = cache_directory(
+        directory = embeddings_directory(
             args.cache_root, dataset, args.model, args.max_length, args.chunk
         )
         if (directory / METADATA_FILE).is_file() and not args.rebuild:

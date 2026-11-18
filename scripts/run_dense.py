@@ -2,23 +2,16 @@
 
 import argparse
 import json
-import math
-import resource
-import subprocess
-import sys
 from pathlib import Path
 from time import perf_counter
 
-from retrieval_lab.dense.chunking import max_per_document
+from retrieval_lab.dense.chunking import CHUNK_DEPTH, max_per_document
 from retrieval_lab.dense.encoder import DEFAULT_MODEL, Encoder
 from retrieval_lab.dense.index import search
-from retrieval_lab.dense.storage import load_embeddings
+from retrieval_lab.dense.storage import embeddings_directory, load_embeddings
 from retrieval_lab.eval.data import load_qrels, load_queries
 from retrieval_lab.eval.metrics import evaluate
-
-DATASETS = ("scifact", "nfcorpus", "fiqa", "trec-covid")
-# Several top chunks can share a document, so search deeper than k to keep k distinct documents.
-CHUNK_DEPTH = 1000
+from retrieval_lab.eval.report import DATASETS, git_revision, peak_rss_bytes, percentile
 
 
 def parse_args() -> argparse.Namespace:
@@ -32,25 +25,6 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--embeddings", type=Path, help="default: the encode_corpus.py cache")
     parser.add_argument("--output", type=Path)
     return parser.parse_args()
-
-
-def percentile(sorted_values: list[float], fraction: float) -> float:
-    """Return the smallest sample at or above the given fraction of the distribution."""
-    position = math.ceil(fraction * len(sorted_values)) - 1
-    return sorted_values[max(0, position)]
-
-
-def peak_rss_bytes() -> int:
-    """Return the process's peak resident set size in bytes."""
-    max_rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
-    # macOS reports ru_maxrss in bytes; Linux reports kibibytes.
-    return max_rss if sys.platform == "darwin" else max_rss * 1024
-
-
-def git_revision() -> tuple[str, bool]:
-    commit = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], text=True).strip()
-    dirty = bool(subprocess.check_output(["git", "status", "--porcelain"], text=True).strip())
-    return commit, dirty
 
 
 def latency_summary(latencies_ms: list[float]) -> dict[str, float]:
@@ -72,10 +46,8 @@ def main() -> None:
     queries = load_queries(dataset_path / "queries.jsonl")
     qrels = load_qrels(dataset_path / "qrels" / "test.tsv")
 
-    model_key = args.model.split("/")[-1]
-    suffix = "_chunked" if args.chunk else ""
-    embeddings_dir = args.embeddings or (
-        Path("data/embeddings") / args.dataset / f"{model_key}_maxlen-{args.max_length}{suffix}"
+    embeddings_dir = args.embeddings or embeddings_directory(
+        Path("data/embeddings"), args.dataset, args.model, args.max_length, args.chunk
     )
     load_started = perf_counter()
     doc_ids, doc_vectors, metadata = load_embeddings(embeddings_dir)

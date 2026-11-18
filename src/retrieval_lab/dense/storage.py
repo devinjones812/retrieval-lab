@@ -10,6 +10,15 @@ METADATA_FILE = "metadata.json"
 VECTORS_FILE = "vectors.npy"
 
 
+def embeddings_directory(
+    root: Path, dataset: str, model_name: str, max_length: int, chunked: bool = False
+) -> Path:
+    """Return the cache directory for one dataset, model, and chunking setting."""
+    model_key = model_name.split("/")[-1]
+    suffix = "_chunked" if chunked else ""
+    return root / dataset / f"{model_key}_maxlen-{max_length}{suffix}"
+
+
 def save_embeddings(
     directory: Path,
     doc_ids: list[str],

@@ -1,6 +1,7 @@
 """Tests for compact inverted-index persistence."""
 
 import json
+from pathlib import Path
 
 import pytest
 
@@ -9,10 +10,22 @@ from retrieval_lab.lexical.index import InvertedIndex
 from retrieval_lab.lexical.storage import (
     METADATA_FILE,
     POSTINGS_FILE,
+    index_directory,
     load_index,
     save_index,
 )
 from retrieval_lab.lexical.tokenizer import Tokenizer
+
+
+def test_index_directory_names():
+    root = Path("data/indexes")
+
+    assert index_directory(root, "scifact", Tokenizer()) == (
+        root / "scifact" / "format-1_lowercase-1_stopwords-1_stem-1"
+    )
+    assert index_directory(root, "scifact", Tokenizer(stem=False)) == (
+        root / "scifact" / "format-1_lowercase-1_stopwords-1_stem-0"
+    )
 
 
 def build_index(corpus: dict[str, str]) -> InvertedIndex:

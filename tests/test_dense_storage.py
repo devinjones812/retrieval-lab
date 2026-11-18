@@ -1,6 +1,7 @@
 """Tests for retrieval_lab.dense.storage."""
 
 import json
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -8,9 +9,22 @@ import pytest
 from retrieval_lab.dense.storage import (
     METADATA_FILE,
     VECTORS_FILE,
+    embeddings_directory,
     load_embeddings,
     save_embeddings,
 )
+
+
+def test_embeddings_directory_names():
+    root = Path("data/embeddings")
+    model = "sentence-transformers/all-MiniLM-L6-v2"
+
+    assert embeddings_directory(root, "scifact", model, 256) == (
+        root / "scifact" / "all-MiniLM-L6-v2_maxlen-256"
+    )
+    assert embeddings_directory(root, "scifact", model, 256, chunked=True) == (
+        root / "scifact" / "all-MiniLM-L6-v2_maxlen-256_chunked"
+    )
 
 
 def save_example(directory, doc_ids=None, vectors=None):

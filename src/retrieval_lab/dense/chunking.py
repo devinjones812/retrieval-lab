@@ -5,6 +5,8 @@ from transformers import PreTrainedTokenizerFast
 # 254 content tokens + [CLS] + [SEP] = the encoder's 256-token limit.
 CHUNK_TOKENS = 254
 OVERLAP_TOKENS = 50
+# Several top chunks can share a document, so search this many chunks to keep 100 documents.
+CHUNK_DEPTH = 1000
 
 
 def windows(n_tokens: int, size: int, overlap: int) -> list[tuple[int, int]]:

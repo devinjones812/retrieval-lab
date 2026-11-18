@@ -6,8 +6,9 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
+from retrieval_lab.eval.report import DATASETS
+
 BASE = "https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/{}.zip"
-DATASETS = ["scifact", "nfcorpus", "fiqa", "trec-covid"]
 
 
 def download(name: str, out_root: Path) -> None:
@@ -27,6 +28,6 @@ def download(name: str, out_root: Path) -> None:
 if __name__ == "__main__":
     root = Path("data/beir")
     root.mkdir(parents=True, exist_ok=True)
-    names = sys.argv[1:] or DATASETS
+    names = sys.argv[1:] or list(DATASETS)
     for n in names:
         download(n, root)
