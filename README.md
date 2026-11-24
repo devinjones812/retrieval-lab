@@ -20,6 +20,8 @@ No setting was tuned on test data. All values are standard defaults.
 
 ## Results
 
+![nDCG@10 by pipeline stage](plots/ndcg_by_stage.png)
+
 nDCG@10 / Recall@100 / MRR@10 per dataset. Datasets are never averaged.
 
 | Stage | SciFact | NFCorpus | FiQA | TREC-COVID |
@@ -91,7 +93,7 @@ uv run python scripts/run_dense.py         # add --chunk for MaxP
 uv run python scripts/run_hybrid.py
 uv run python scripts/run_rerank.py
 uv run python scripts/compare_runs.py
-uv run python scripts/plot_latency.py
+uv run python scripts/plot_results.py
 ```
 
 Each runner takes dataset names (default: all four) and writes `results/<stage>_<dataset>.json`
@@ -103,6 +105,3 @@ Setup notes:
 - `.env` is not loaded automatically. `hf auth login` stores the token.
 
 Data and model checkpoints are untracked. Result JSON and plots are committed.
-
-More: `docs/project-overview.md` (plan and rules), `docs/LOG.md` (daily log),
-`docs/interview-notes.md`, `docs/next-steps.md` (expansion options).
