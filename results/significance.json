@@ -1,0 +1,90 @@
+{
+  "fiqa": {
+    "dense_chunked vs dense": {
+      "difference": 0.004323739472411829,
+      "p_value": 0.3381661833816618
+    },
+    "hybrid vs bm25": {
+      "difference": 0.11587535063882998,
+      "p_value": 9.999000099990002e-05
+    },
+    "hybrid vs dense": {
+      "difference": -0.003181154231302452,
+      "p_value": 0.7339266073392661
+    },
+    "hybrid_chunked vs hybrid": {
+      "difference": -0.0009296871258409242,
+      "p_value": 0.7788221177882212
+    },
+    "reranked vs hybrid": {
+      "difference": 0.004442981689057122,
+      "p_value": 0.611038896110389
+    }
+  },
+  "nfcorpus": {
+    "dense_chunked vs dense": {
+      "difference": 0.004585240025115336,
+      "p_value": 0.45725427457254275
+    },
+    "hybrid vs bm25": {
+      "difference": 0.031359089839878146,
+      "p_value": 9.999000099990002e-05
+    },
+    "hybrid vs dense": {
+      "difference": 0.03842994445347127,
+      "p_value": 9.999000099990002e-05
+    },
+    "hybrid_chunked vs hybrid": {
+      "difference": 0.0006614824361801276,
+      "p_value": 0.8499150084991501
+    },
+    "reranked vs hybrid": {
+      "difference": -0.0021418308139492964,
+      "p_value": 0.7396260373962604
+    }
+  },
+  "scifact": {
+    "dense_chunked vs dense": {
+      "difference": 0.0061748782980415185,
+      "p_value": 0.5624437556244376
+    },
+    "hybrid vs bm25": {
+      "difference": 0.028438791053729512,
+      "p_value": 0.022097790220977902
+    },
+    "hybrid vs dense": {
+      "difference": 0.0711888436190376,
+      "p_value": 9.999000099990002e-05
+    },
+    "hybrid_chunked vs hybrid": {
+      "difference": -0.00753206134033151,
+      "p_value": 0.29747025297470253
+    },
+    "reranked vs hybrid": {
+      "difference": -0.028827346457742754,
+      "p_value": 0.055694430556944306
+    }
+  },
+  "trec-covid": {
+    "dense_chunked vs dense": {
+      "difference": 0.02481466491613899,
+      "p_value": 0.038896110388961104
+    },
+    "hybrid vs bm25": {
+      "difference": 0.06324897499325352,
+      "p_value": 0.0231976802319768
+    },
+    "hybrid vs dense": {
+      "difference": 0.19296535757098465,
+      "p_value": 9.999000099990002e-05
+    },
+    "hybrid_chunked vs hybrid": {
+      "difference": -0.002156489229349128,
+      "p_value": 0.8105189481051894
+    },
+    "reranked vs hybrid": {
+      "difference": 0.0676501948643946,
+      "p_value": 0.05679432056794321
+    }
+  }
+}
