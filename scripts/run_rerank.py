@@ -11,7 +11,7 @@ from retrieval_lab.dense.encoder import DEFAULT_MODEL, Encoder
 from retrieval_lab.dense.index import search
 from retrieval_lab.dense.storage import embeddings_directory, load_embeddings
 from retrieval_lab.eval.data import load_corpus, load_qrels, load_queries
-from retrieval_lab.eval.metrics import evaluate, ndcg_at_k, rank_documents
+from retrieval_lab.eval.metrics import evaluate, ndcg_per_query, rank_documents
 from retrieval_lab.eval.report import DATASETS, git_revision, percentile
 from retrieval_lab.hybrid.fusion import reciprocal_rank_fusion
 from retrieval_lab.lexical.bm25 import BM25
@@ -92,14 +92,7 @@ def main() -> None:
             runs["reranked"][query_id] = reranked_hits
 
         quality = {name: evaluate(run, qrels, ks=ks) for name, run in runs.items()}
-        # Kept so a paired significance test can compare runs without rerunning the models.
-        per_query_ndcg10 = {
-            name: {
-                query_id: ndcg_at_k(rank_documents(hits), qrels[query_id], 10)
-                for query_id, hits in run.items()
-            }
-            for name, run in runs.items()
-        }
+        per_query_ndcg10 = {name: ndcg_per_query(run, qrels) for name, run in runs.items()}
         latency_ms = {}
         for stage, values in seconds.items():
             ordered = sorted(values)

@@ -11,7 +11,7 @@ from retrieval_lab.dense.encoder import DEFAULT_MODEL, Encoder
 from retrieval_lab.dense.index import search
 from retrieval_lab.dense.storage import embeddings_directory, load_embeddings
 from retrieval_lab.eval.data import load_qrels, load_queries
-from retrieval_lab.eval.metrics import evaluate
+from retrieval_lab.eval.metrics import evaluate, ndcg_per_query
 from retrieval_lab.eval.report import DATASETS, git_revision
 from retrieval_lab.hybrid.fusion import overlap_at_k, reciprocal_rank_fusion
 from retrieval_lab.lexical.bm25 import BM25
@@ -96,6 +96,7 @@ def main() -> None:
             },
             "queries": len(qrels),
             "quality": quality,
+            "per_query_ndcg@10": {name: ndcg_per_query(run, qrels) for name, run in runs.items()},
             f"bm25_overlap@{args.depth}": {
                 name: sum(values) / len(values) for name, values in overlaps.items()
             },

@@ -93,3 +93,16 @@ def evaluate(
         raise ValueError("no queries in both qrels and run; nothing to evaluate")
 
     return {name: total / n_queries for name, total in totals.items()}
+
+
+def ndcg_per_query(
+    run: dict[str, list[tuple[str, float]]],
+    qrels: dict[str, dict[str, int]],
+    k: int = 10,
+) -> dict[str, float]:
+    """nDCG@k for each query in both 'run' and 'qrels', for paired significance tests."""
+    return {
+        query_id: ndcg_at_k(rank_documents(hits), qrels[query_id], k)
+        for query_id, hits in run.items()
+        if query_id in qrels
+    }
