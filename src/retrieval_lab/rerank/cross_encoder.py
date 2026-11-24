@@ -31,9 +31,16 @@ class CrossEncoder:
     def score(self, query: str, documents: list[str], *, batch_size: int = 32) -> np.ndarray:
         """Return one relevance logit per document, as a float32 array.
         Logits are unbounded and only meaningful for ordering, like BM25 scores"""
+        if not documents:
+            return np.empty(0, dtype=np.float32)
+
+        # Longest first, so similar lengths share a batch and padding shrinks (see encode_corpus.py).
+        order = np.argsort([-len(document) for document in documents])
+        sorted_docs = [documents[i] for i in order]
+
         scores = []
-        for start in range(0, len(documents), batch_size):
-            batch_docs = documents[start : start + batch_size]
+        for start in range(0, len(sorted_docs), batch_size):
+            batch_docs = sorted_docs[start : start + batch_size]
             batch = self.tokenizer(
                 [query] * len(batch_docs),
                 batch_docs,
@@ -46,10 +53,9 @@ class CrossEncoder:
             logits = self._model(**batch).logits
             scores.append(logits.squeeze(-1).float().cpu().numpy())
 
-        if not scores:
-            return np.empty(0, dtype=np.float32)
-
-        return np.concatenate(scores).astype(np.float32)
+        result = np.empty(len(documents), dtype=np.float32)
+        result[order] = np.concatenate(scores)
+        return result
 
 
 def rerank(

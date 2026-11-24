@@ -37,6 +37,16 @@ def test_relevant_document_scores_higher(cross_encoder: CrossEncoder):
 
 
 @pytest.mark.slow
+def test_scores_come_back_in_input_order(cross_encoder: CrossEncoder):
+    documents = ["short", RELEVANT + " " + IRRELEVANT, IRRELEVANT, RELEVANT]
+
+    batched = cross_encoder.score(QUERY, documents, batch_size=2)
+    one_at_a_time = [cross_encoder.score(QUERY, [document])[0] for document in documents]
+
+    assert np.allclose(batched, one_at_a_time, atol=1e-4)
+
+
+@pytest.mark.slow
 def test_long_document_keeps_the_query(cross_encoder: CrossEncoder):
     long_doc = RELEVANT + " filler" * 2000
     batch = cross_encoder.tokenizer(
